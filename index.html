@@ -769,6 +769,19 @@
 
         let appState = loadState();
         let cashflowChartInstance = null;
+                let categoryChartInstance = null;
+        const CATEGORY_COLORS = {
+            '🍔 Makan & Minum': '#F59E0B',        // Kuning/Oranye
+            '🛒 Belanja & Marketplace': '#F43F5E', // Merah muda/Coral
+            '⛽ Transport & Kendaraan': '#38BDF8', // Biru langit
+            '⚡ Tagihan & Utilitas': '#A855F7',    // Ungu
+            '🎮 Hiburan & Langganan': '#EC4899',   // Pink
+            '💊 Kesehatan & Pribadi': '#10B981',   // Hijau emerald
+            '🎓 Pendidikan & Kerja': '#6366F1',    // Indigo
+            '🤝 Keluarga & Sosial': '#F97316',     // Oranye tua
+            '📦 Lainnya': '#94A3B8'                // Abu-abu
+        };
+
         let expandedCardId = null;
 
         function loadState() {
