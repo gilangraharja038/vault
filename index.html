@@ -1153,6 +1153,25 @@
 
         function handleTxSubmit(e) {
             e.preventDefault();
+                        if (editingTxId) {
+                const oldTx = appState.transactions.find(t => t.id === editingTxId);
+                if (oldTx) {
+                    const oldSrc = appState.cards.find(c => c.id === oldTx.cardId);
+                    if (oldSrc) {
+                        if (oldTx.type === 'income') oldSrc.balance = oldSrc.type === 'debt' ? oldSrc.balance + oldTx.amount : Math.max(0, oldSrc.balance - oldTx.amount);
+                        else if (oldTx.type === 'expense') oldSrc.balance = oldSrc.type === 'debt' ? Math.max(0, oldSrc.balance - oldTx.amount) : oldSrc.balance + oldTx.amount;
+                        else if (oldTx.type === 'transfer' && oldTx.destCardId) {
+                            const oldDst = appState.cards.find(c => c.id === oldTx.destCardId);
+                            if (oldSrc.type === 'bank') oldSrc.balance += oldTx.amount;
+                            if (oldDst) oldDst.balance = oldDst.type === 'debt' ? oldDst.balance + oldTx.amount : Math.max(0, oldDst.balance - oldTx.amount);
+                        }
+                    }
+                }
+                appState.transactions = appState.transactions.filter(t => t.id !== editingTxId);
+                editingTxId = null;
+                document.getElementById('txSubmitBtn').textContent = 'Simpan Transaksi';
+            }
+
             if (appState.cards.length === 0) return;
             const type = document.querySelector('input[name="txType"]:checked').value;
             const amount = Number(document.getElementById('txAmount').value);
