@@ -1,0 +1,24 @@
+{
+  "name": "VAULT Liquid Wallet",
+  "short_name": "VAULT",
+  "description": "Aplikasi manajemen keuangan pribadi offline & privat dengan AI Scan Struk.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#090D0A",
+  "theme_color": "#090D0A",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA5MEQwQSIvPjxyZWN0IHg9IjQ4IiB5PSI0OCIgd2lkdGg9IjQxNiIgaGVpZ2h0PSI0MTYiIHJ4PSI4OCIgZmlsbD0iI0EzRTYzNSIvPjxwYXRoIGQ9Ik0xNjAgMTkyaDE5MmEyNCAyNCAwIDAgMSAyNCAyNHYxMTJhMjQgMjQgMCAwIDEtMjQgMjRIMTYwYTI0IDI0IDAgMCAxLTI0LTI0VjIxNmEyNCAyNCAwIDAgMSAyNC0yNHptMTUyIDY4YTE2IDE2IDAgMSAwIDAgMzJoMzJ2LTMySDMxMnoiIGZpbGw9IiMwOTBEMEEiLz48L3N2Zz4=",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA5MEQwQSIvPjxyZWN0IHg9IjQ4IiB5PSI0OCIgd2lkdGg9IjQxNiIgaGVpZ2h0PSI0MTYiIHJ4PSI4OCIgZmlsbD0iI0EzRTYzNSIvPjxwYXRoIGQ9Ik0xNjAgMTkyaDE5MmEyNCAyNCAwIDAgMSAyNCAyNHYxMTJhMjQgMjQgMCAwIDEtMjQgMjRIMTYwYTI0IDI0IDAgMCAxLTI0LTI0VjIxNmEyNCAyNCAwIDAgMSAyNC0yNHptMTUyIDY4YTE2IDE2IDAgMSAwIDAgMzJoMzJ2LTMySDMxMnoiIGZpbGw9IiMwOTBEMEEiLz48L3N2Zz4=",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+body {
+    background-color: #090D0A;
+    color: #F3F4F6;
+    font-family: 'Inter', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+}
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.ambient-bg {
+    background:
+        radial-gradient(circle at 15% 8%, rgba(163, 230, 53, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 28%, rgba(132, 204, 22, 0.08) 0%, transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(65, 102, 18, 0.08) 0%, transparent 45%),
+        #090D0A;
+}
+.glass-panel {
+    background: rgba(18, 24, 20, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.networth-card {
+    background: linear-gradient(135deg, rgba(24, 32, 27, 0.92) 0%, rgba(34, 52, 22, 0.78) 60%, rgba(77, 124, 15, 0.42) 100%);
+    border: 1px solid rgba(163, 230, 53, 0.22);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.cards-container.stacked .wallet-card {
+    margin-top: -116px;
+    box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.55);
+    transform: scale(0.985);
+}
+.cards-container.stacked .wallet-card:first-child { margin-top: 0; transform: scale(1); }
+.cards-container.stacked .wallet-card:hover { transform: translateY(-8px) scale(1); z-index: 30 !important; }
+.cards-container.stacked .wallet-card.expanded {
+    margin-top: 0 !important;
+    margin-bottom: 130px !important;
+    transform: translateY(-6px) scale(1.01) !important;
+    z-index: 40 !important;
+}
+.cards-container.full .wallet-card { margin-top: 0; margin-bottom: 14px; transform: scale(1); }
+.wallet-card {
+    transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+.wallet-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.02) 45%, rgba(0,0,0,0.22) 100%);
+    pointer-events: none;
+}
+.bottom-nav {
+    background: rgba(18, 24, 20, 0.88);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+}
+.modal-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+.modal-sheet { transform: translateY(100%); transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1); }
+.modal-backdrop.open .modal-sheet { transform: translateY(0); }
+@media (min-width: 640px) {
+    .modal-sheet { transform: scale(0.95) translateY(18px); opacity: 0; }
+    .modal-backdrop.open .modal-sheet { transform: scale(1) translateY(0); opacity: 1; }
+}
+.tab-view { animation: fadeIn 0.25s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
