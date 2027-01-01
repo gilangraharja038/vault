@@ -281,7 +281,7 @@ function getCardLogoHtml(card) {
     }
 
     // Default chip polos untuk kartu lainnya
-    return `<div class="w-8 h-6 rounded-md bg-amber-200/30 border border-amber-100/40"></div>`;
+    return getCardLogoHtml(card);
 }
 
 function renderCards() {
