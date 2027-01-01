@@ -972,8 +972,8 @@
             const expense = expenses.reduce((s, t) => s + Number(t.amount), 0);
             document.getElementById('reportIncome').textContent = formatRupiah(income);
             document.getElementById('reportExpense').textContent = formatRupiah(expense);
-
-            // Ringkasan per Kategori
+            
+            // Ringkasan per Kategori (Grafik Bulat Warna-Warni)
             const breakdownCard = document.getElementById('categoryBreakdownCard');
             const breakdownList = document.getElementById('categoryBreakdownList');
             if (expenses.length > 0) {
@@ -983,23 +983,61 @@
                     map[cat] = (map[cat] || 0) + Number(t.amount);
                 });
                 const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+                const labels = entries.map(([cat]) => cat);
+                const dataValues = entries.map(([, total]) => total);
+                const colors = entries.map(([cat]) => CATEGORY_COLORS[cat] || '#A3E635');
+
                 breakdownCard.classList.remove('hidden');
-                breakdownList.innerHTML = entries.map(([cat, total]) => {
-                    const pct = Math.max(2, Math.round((total / expense) * 100));
+
+                // Render Grafik Bulat Kategori
+                const catCtx = document.getElementById('categoryChart').getContext('2d');
+                if (categoryChartInstance) categoryChartInstance.destroy();
+                categoryChartInstance = new Chart(catCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: dataValues,
+                            backgroundColor: colors,
+                            borderWidth: 2,
+                            borderColor: '#121814'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '65%',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(ctx) {
+                                        const pct = Math.round((ctx.raw / expense) * 100);
+                                        return ` ${formatRupiah(ctx.raw, true)} (${pct}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Render Daftar Legenda Warna + Nominal
+                breakdownList.innerHTML = entries.map(([cat, total], i) => {
+                    const pct = Math.max(1, Math.round((total / expense) * 100));
+                    const color = colors[i];
                     return `
-                    <div class="space-y-1">
-                        <div class="flex justify-between text-xs">
+                    <div class="flex items-center justify-between text-xs py-1 border-b border-white/5 last:border-0">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-3 h-3 rounded-full shrink-0" style="background:${color};"></span>
                             <span class="text-gray-200 font-medium truncate">${cat}</span>
-                            <span class="text-white font-bold tabular-nums">${formatRupiah(total)} <span class="text-[10px] text-gray-400">(${pct}%)</span></span>
                         </div>
-                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                            <div class="h-full bg-limeBright rounded-full" style="width:${pct}%"></div>
-                        </div>
+                        <span class="text-white font-bold tabular-nums shrink-0">${formatRupiah(total)} <span class="text-[10px] text-gray-400">(${pct}%)</span></span>
                     </div>`;
                 }).join('');
             } else {
                 breakdownCard.classList.add('hidden');
             }
+
 
             const ctx = document.getElementById('cashflowChart').getContext('2d');
             if (cashflowChartInstance) cashflowChartInstance.destroy();
