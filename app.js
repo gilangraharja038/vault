@@ -450,7 +450,7 @@ function openPayDebtModal(debtCardId) {
     openModal('addModal');
 }
 
-function buildTxItemHtml(tx, allowDelete = true) {
+function buildTxItemHtml(tx, allowDelete = true, compact = false) {
     const isInc = tx.type === 'income';
     const isTrans = tx.type === 'transfer';
     const card = appState.cards.find(c => c.id === tx.cardId);
@@ -461,8 +461,11 @@ function buildTxItemHtml(tx, allowDelete = true) {
         ? renderBrandBadgeHtml(brand, 'w-10 h-10')
         : `<div class="w-10 h-10 rounded-xl ${isInc ? 'text-limeBright bg-limeBright/15' : isTrans ? 'text-sky-400 bg-sky-500/15' : 'text-rose-400 bg-rose-500/15'} flex items-center justify-center shrink-0"><i data-lucide="${isInc ? 'arrow-down-left' : isTrans ? 'arrow-left-right' : 'arrow-up-right'}" class="w-5 h-5"></i></div>`;
     const sign = isInc ? '+' : isTrans ? '' : '-';
+    const wrapperClass = compact
+        ? 'py-3 flex items-center justify-between gap-2'
+        : 'glass-panel rounded-2xl p-3 flex items-center justify-between gap-2';
     return `
-    <div class="glass-panel rounded-2xl p-3 flex items-center justify-between gap-2">
+    <div class="${wrapperClass}">
         <div class="flex items-center gap-3 min-w-0">
             ${iconHtml}
             <div class="min-w-0">
@@ -495,8 +498,8 @@ function renderTransactionsUI() {
 
     document.getElementById('txCountBadge').textContent = `${filtered.length} transaksi`;
     recentEl.innerHTML = allSorted.length === 0
-        ? `<div class="glass-panel rounded-2xl p-5 text-center text-gray-500 text-xs">Belum ada transaksi tercatat.</div>`
-        : allSorted.slice(0, 4).map(tx => buildTxItemHtml(tx, false)).join('');
+        ? `<div class="py-5 text-center text-gray-500 text-xs">Belum ada transaksi tercatat.</div>`
+        : allSorted.slice(0, 4).map(tx => buildTxItemHtml(tx, false, true)).join('');
     fullEl.innerHTML = filtered.length > 0
         ? filtered.map(tx => buildTxItemHtml(tx, true)).join('')
         : `<div class="glass-panel rounded-2xl p-5 text-center text-gray-500 text-xs">Tidak ada transaksi yang cocok.</div>`;
@@ -510,6 +513,13 @@ function renderChart() {
     const expense = expenses.reduce((s, t) => s + Number(t.amount), 0);
     document.getElementById('reportIncome').textContent = formatRupiah(income);
     document.getElementById('reportExpense').textContent = formatRupiah(expense);
+    const netEl = document.getElementById('reportNetCashflow');
+    if (netEl) {
+        const net = income - expense;
+        const prefix = net > 0 ? '+' : '';
+        netEl.textContent = prefix + formatRupiah(net);
+        netEl.className = 'text-xs font-extrabold tabular-nums ' + (net > 0 ? 'text-limeBright' : net < 0 ? 'text-rose-400' : 'text-gray-300');
+    }
 
     const breakdownCard = document.getElementById('categoryBreakdownCard');
     const breakdownList = document.getElementById('categoryBreakdownList');
