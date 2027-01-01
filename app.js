@@ -252,6 +252,38 @@ function renderNetWorth() {
     document.getElementById('cardsCountBadge').textContent = appState.cards.length;
 }
 
+function getCardLogoHtml(card) {
+    const n = (card.name || '').toLowerCase();
+
+    // Logo Bank / E-Wallet dari config.js
+    const brand = detectBrand(card.name);
+    if (brand) {
+        return renderBrandBadgeHtml(brand, 'w-10 h-10');
+    }
+
+    // Logo Tunai / Cash (Rp / IDR)
+    if (n.includes('tunai') || n.includes('cash') || n.includes('dompet')) {
+        return `<div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md border border-white/25 flex items-center justify-center shrink-0 shadow-md">
+            <span class="font-extrabold text-sm tracking-tight text-white">Rp</span>
+        </div>`;
+    }
+
+    // Logo Badminton (Raket & Kok)
+    if (n.includes('badminton') || n.includes('bultang')) {
+        return `<div class="w-10 h-10 rounded-xl bg-limeBright/20 backdrop-blur-md border border-limeBright/40 flex items-center justify-center shrink-0 shadow-md text-limeBright">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="9" cy="8" rx="4.5" ry="5.5" transform="rotate(-35 9 8)"/>
+                <path d="M12.2 12.6L16.5 19"/>
+                <path d="M18.5 7.5l2.5-2.5"/>
+                <path d="M17.5 6.5l3 1.5-2 2-1-3.5z" fill="currentColor" stroke="none"/>
+            </svg>
+        </div>`;
+    }
+
+    // Default chip polos untuk kartu lainnya
+    return `<div class="w-8 h-6 rounded-md bg-amber-200/30 border border-amber-100/40"></div>`;
+}
+
 function renderCards() {
     const container = document.getElementById('cardsListContainer');
     const btnStacked = document.getElementById('btnViewStacked');
