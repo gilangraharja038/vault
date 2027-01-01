@@ -53,6 +53,38 @@ function renderBrandBadgeHtml(brand, size = 'w-10 h-10') {
     return `<div class="${size} rounded-xl flex items-center justify-center shrink-0 shadow-md border border-white/15" style="background:${brand.bg}; color:${brand.fg};">${inner}</div>`;
 }
 
+function getCardLogoHtml(card) {
+    const n = (card.name || '').toLowerCase();
+
+    // Logo Bank / E-Wallet dari config.js
+    const brand = detectBrand(card.name);
+    if (brand) {
+        return renderBrandBadgeHtml(brand, 'w-10 h-10');
+    }
+
+    // Logo Tunai / Cash (Rp / IDR)
+    if (n.includes('tunai') || n.includes('cash') || n.includes('dompet')) {
+        return `<div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md border border-white/25 flex items-center justify-center shrink-0 shadow-md">
+            <span class="font-extrabold text-sm tracking-tight text-white">Rp</span>
+        </div>`;
+    }
+
+    // Logo Badminton (Raket & Kok)
+    if (n.includes('badminton') || n.includes('bultang')) {
+        return `<div class="w-10 h-10 rounded-xl bg-limeBright/20 backdrop-blur-md border border-limeBright/40 flex items-center justify-center shrink-0 shadow-md text-limeBright">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="9" cy="8" rx="4.5" ry="5.5" transform="rotate(-35 9 8)"/>
+                <path d="M12.2 12.6L16.5 19"/>
+                <path d="M18.5 7.5l2.5-2.5"/>
+                <path d="M17.5 6.5l3 1.5-2 2-1-3.5z" fill="currentColor" stroke="none"/>
+            </svg>
+        </div>`;
+    }
+
+    // Default chip polos untuk kartu lainnya
+    return `<div class="w-8 h-6 rounded-md bg-amber-200/30 border border-amber-100/40"></div>`;
+}
+
 function handleBrandPreview(val) {
     const brand = detectBrand(val);
     const box = document.getElementById('brandPreviewBox');
@@ -186,7 +218,7 @@ async function handleQuickTextParse() {
 Properti:
 - amount: angka bulat Rupiah (contoh "25rb" -> 25000).
 - type: "income" atau "expense".
-- title: nama merchant/tempat singkat (contoh "Warung", "Shopee", "Pertamina").
+- title: nama merchant/tempat/barang singkat (JANGAN kosong, contoh "Warung Sate", "Shopee", "Pertamina").
 - note: barang/keperluan yang dibeli.
 - category: pilih SATU dari: "🍔 Makan & Minum", "🛒 Belanja & Marketplace", "⛽ Transport & Kendaraan", "⚡ Tagihan & Utilitas", "🏦 Pinjaman & Cicilan", "🎮 Hiburan & Langganan", "💊 Kesehatan & Pribadi", "🎓 Pendidikan & Kerja", "🤝 Keluarga & Sosial", "📦 Lainnya" (untuk expense) atau "💼 Gaji / Upah", "🛵 Sampingan / Ojol / Usaha", "💰 Bonus / Cashback", "🔄 Lainnya" (untuk income).`;
 
@@ -207,10 +239,9 @@ Properti:
             updateTxTypeUI(parsed.category);
         }
         if (parsed.amount) document.getElementById('txAmount').value = Math.round(parsed.amount);
-        if (parsed.title) {
-            document.getElementById('txTitle').value = parsed.title;
-            handleBrandPreview(parsed.title);
-        }
+        const fallbackTitle = parsed.title || parsed.note || rawText;
+        document.getElementById('txTitle').value = fallbackTitle;
+        handleBrandPreview(fallbackTitle);
         if (parsed.note) document.getElementById('txNote').value = parsed.note;
         inputEl.value = '';
         showToast('Teks diterjemahkan! Cek & Simpan');
@@ -252,38 +283,6 @@ function renderNetWorth() {
     document.getElementById('cardsCountBadge').textContent = appState.cards.length;
 }
 
-function getCardLogoHtml(card) {
-    const n = (card.name || '').toLowerCase();
-
-    // Logo Bank / E-Wallet dari config.js
-    const brand = detectBrand(card.name);
-    if (brand) {
-        return renderBrandBadgeHtml(brand, 'w-10 h-10');
-    }
-
-    // Logo Tunai / Cash (Rp / IDR)
-    if (n.includes('tunai') || n.includes('cash') || n.includes('dompet')) {
-        return `<div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md border border-white/25 flex items-center justify-center shrink-0 shadow-md">
-            <span class="font-extrabold text-sm tracking-tight text-white">Rp</span>
-        </div>`;
-    }
-
-    // Logo Badminton (Raket & Kok)
-    if (n.includes('badminton') || n.includes('bultang')) {
-        return `<div class="w-10 h-10 rounded-xl bg-limeBright/20 backdrop-blur-md border border-limeBright/40 flex items-center justify-center shrink-0 shadow-md text-limeBright">
-            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="9" cy="8" rx="4.5" ry="5.5" transform="rotate(-35 9 8)"/>
-                <path d="M12.2 12.6L16.5 19"/>
-                <path d="M18.5 7.5l2.5-2.5"/>
-                <path d="M17.5 6.5l3 1.5-2 2-1-3.5z" fill="currentColor" stroke="none"/>
-            </svg>
-        </div>`;
-    }
-
-    // Default chip polos untuk kartu lainnya
-    return getCardLogoHtml(card);
-}
-
 function renderCards() {
     const container = document.getElementById('cardsListContainer');
     const btnStacked = document.getElementById('btnViewStacked');
@@ -315,7 +314,7 @@ function renderCards() {
             if (n.includes('badminton') || n.includes('kas') || n.includes('tabungan') || n.includes('celengan') || n.includes('lain')) return 'LAINNYA / KAS';
             return 'BANK / WALLET';
         })();
-        return `<div onclick="handleCardClick('${card.id}')" style="z-index:${idx + 1}" class="wallet-card ${theme} ${isExpanded ? 'expanded' : ''} rounded-3xl p-5 min-h-[164px] flex flex-col justify-between text-white select-none"><div class="flex items-center justify-between relative z-10"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-black/25 backdrop-blur-sm border border-white/15">${labelText}</span>${isDebt && card.dueDate ? `<span class="text-[11px] font-medium text-white/85">Tempo: ${card.dueDate}</span>` : ''}</div><span class="text-xs font-mono tracking-widest text-white/80">•••• ${card.last4 || '0000'}</span></div><div class="my-2 relative z-10"><h4 class="text-xl font-extrabold tracking-tight drop-shadow">${card.name}</h4></div><div class="flex items-end justify-between relative z-10"><div><p class="text-[10px] font-semibold uppercase tracking-wider text-white/70">${isDebt ? 'Tagihan Terpakai' : 'Saldo Tersedia'}</p><p class="text-lg font-extrabold tracking-tight tabular-nums">${formatRupiah(card.balance)}</p></div>${isDebt ? `<div class="text-right"><p class="text-[10px] text-white/70">Sisa Limit</p><p class="text-xs font-bold tabular-nums">${formatRupiah(remainingLimit)}</p></div>` : `<div class="w-8 h-6 rounded-md bg-amber-200/30 border border-amber-100/40"></div>`}</div></div>`;
+        return `<div onclick="handleCardClick('${card.id}')" style="z-index:${idx + 1}" class="wallet-card ${theme} ${isExpanded ? 'expanded' : ''} rounded-3xl p-5 min-h-[164px] flex flex-col justify-between text-white select-none"><div class="flex items-center justify-between relative z-10"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-black/25 backdrop-blur-sm border border-white/15">${labelText}</span>${isDebt && card.dueDate ? `<span class="text-[11px] font-medium text-white/85">Tempo: ${card.dueDate}</span>` : ''}</div><span class="text-xs font-mono tracking-widest text-white/80">•••• ${card.last4 || '0000'}</span></div><div class="my-2 relative z-10"><h4 class="text-xl font-extrabold tracking-tight drop-shadow">${card.name}</h4></div><div class="flex items-end justify-between relative z-10"><div><p class="text-[10px] font-semibold uppercase tracking-wider text-white/70">${isDebt ? 'Tagihan Terpakai' : 'Saldo Tersedia'}</p><p class="text-lg font-extrabold tracking-tight tabular-nums">${formatRupiah(card.balance)}</p></div>${isDebt ? `<div class="text-right"><p class="text-[10px] text-white/70">Sisa Limit</p><p class="text-xs font-bold tabular-nums">${formatRupiah(remainingLimit)}</p></div>` : getCardLogoHtml(card)}</div></div>`;
     }).join('');
 }
 
@@ -665,8 +664,9 @@ function handleTxSubmit(e) {
     const type = document.querySelector('input[name="txType"]:checked').value;
     const amount = Number(document.getElementById('txAmount').value);
     const category = document.getElementById('txCategory').value;
-    const title = document.getElementById('txTitle').value.trim();
     const note = document.getElementById('txNote').value.trim();
+    const rawTitle = document.getElementById('txTitle').value.trim();
+    const title = rawTitle || note || category.replace(/^[^\w]+/, '').trim() || 'Transaksi';
     const sourceId = document.getElementById('txSourceCard').value;
     const destId = document.getElementById('txDestCard').value;
     const date = document.getElementById('txDate').value;
@@ -792,6 +792,3 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
 });
-
-<script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>

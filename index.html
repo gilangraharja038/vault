@@ -33,7 +33,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="ambient-bg min-h-screen flex justify-center">
 
@@ -264,8 +264,8 @@
                 <div><label class="block text-xs text-gray-400 mb-1.5 font-medium">Kategori</label><select id="txCategory" class="w-full bg-vaultSurface border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeBright"></select></div>
 
                 <div>
-                    <div class="flex items-center justify-between mb-1.5"><label class="text-xs text-gray-400 font-medium">Merchant / Platform</label><span id="detectedBrandLabel" class="text-[10px] font-bold px-2 py-0.5 rounded-full hidden"></span></div>
-                    <div class="flex items-center gap-2.5"><div id="brandPreviewBox" class="w-11 h-11 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center shrink-0 transition-all duration-200"><i data-lucide="tag" class="w-5 h-5 text-gray-500"></i></div><input type="text" id="txTitle" required placeholder="Contoh: Shopee, Point Coffee..." oninput="handleBrandPreview(this.value)" class="flex-1 bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeBright"></div>
+                    <div class="flex items-center justify-between mb-1.5"><label class="text-xs text-gray-400 font-medium">Merchant / Platform (Opsional)</label><span id="detectedBrandLabel" class="text-[10px] font-bold px-2 py-0.5 rounded-full hidden"></span></div>
+                    <div class="flex items-center gap-2.5"><div id="brandPreviewBox" class="w-11 h-11 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center shrink-0 transition-all duration-200"><i data-lucide="tag" class="w-5 h-5 text-gray-500"></i></div><input type="text" id="txTitle" placeholder="Contoh: Shopee, Point Coffee..." oninput="handleBrandPreview(this.value)" class="flex-1 bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeBright"></div>
                 </div>
 
                 <div><label class="block text-xs text-gray-400 mb-1.5 font-medium">Catatan / Beli Apa (Opsional)</label><input type="text" id="txNote" placeholder="Contoh: Beli jas hujan, Token 50rb..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeBright"></div>
@@ -330,7 +330,7 @@
         <i data-lucide="check-circle-2" class="w-4 h-4"></i><span id="toastMsg">Berhasil</span>
     </div>
 
-    <script src="config.js"></script>
-    <script src="app.js"></script>
+    <script src="config.js?v=3"></script>
+    <script src="app.js?v=3"></script>
 </body>
 </html>
