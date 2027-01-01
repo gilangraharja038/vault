@@ -262,7 +262,7 @@
                         <canvas id="cashflowChart"></canvas>
                     </div>
                 </div>
-                
+
                 <!-- Ringkasan Pengeluaran per Kategori (Grafik Bulat) -->
                 <div id="categoryBreakdownCard" class="glass-panel rounded-3xl p-5 hidden">
                     <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
@@ -274,7 +274,6 @@
                     </div>
                     <div id="categoryBreakdownList" class="space-y-2"></div>
                 </div>
-
 
                 <div>
                     <div class="flex items-center justify-between mb-3 px-1 gap-2">
@@ -364,7 +363,7 @@
     <div id="addModal" class="modal-backdrop fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="modal-sheet w-full max-w-md bg-vaultCard border border-white/10 rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto shadow-2xl">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-white">Tambah Baru</h3>
+                <h3 class="text-lg font-bold text-white">Tambah / Edit</h3>
                 <button onclick="closeModal('addModal')" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:text-white">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
@@ -414,13 +413,11 @@
                     <input type="number" id="txAmount" required min="1" placeholder="Contoh: 25000" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-3 text-white font-bold text-lg tabular-nums focus:outline-none focus:border-limeBright">
                 </div>
 
-                <!-- KATEGORI LENGKAP -->
                 <div>
                     <label class="block text-xs text-gray-400 mb-1.5 font-medium">Kategori</label>
                     <select id="txCategory" class="w-full bg-vaultSurface border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeBright"></select>
                 </div>
 
-                <!-- INPUT MERCHANT DENGAN AUTO BRAND LOGO -->
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label class="text-xs text-gray-400 font-medium">Merchant / Platform</label>
@@ -434,11 +431,9 @@
                     </div>
                 </div>
 
-                <!-- INPUT CATATAN / BELI APA -->
                 <div>
                     <label class="block text-xs text-gray-400 mb-1.5 font-medium">Catatan / Beli Apa (Opsional)</label>
                     <input type="text" id="txNote" placeholder="Contoh: Beli jas hujan, Kopi Aren 2 cup, Token 50rb..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeBright">
-                    <p class="text-[10px] text-gray-500 mt-1">Agar pembayaran Shopee/e-wallet tetap jelas dipakai untuk beli apa.</p>
                 </div>
 
                 <div id="noCardWarning" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-300 flex items-center justify-between gap-2">
@@ -472,7 +467,7 @@
                 <div class="grid grid-cols-2 gap-2">
                     <label class="cursor-pointer">
                         <input type="radio" name="cardType" value="bank" checked class="peer sr-only" onchange="updateCardTypeUI()">
-                        <div class="py-2 text-center rounded-xl text-xs font-bold border border-white/10 bg-white/5 text-gray-400 peer-checked:bg-limeBright/20 peer-checked:text-limeBright peer-checked:border-limeBright/40 transition">Rekening / E-Wallet</div>
+                        <div class="py-2 text-center rounded-xl text-xs font-bold border border-white/10 bg-white/5 text-gray-400 peer-checked:bg-limeBright/20 peer-checked:text-limeBright peer-checked:border-limeBright/40 transition">Rekening / Tunai / Kas</div>
                     </label>
                     <label class="cursor-pointer">
                         <input type="radio" name="cardType" value="debt" class="peer sr-only" onchange="updateCardTypeUI()">
@@ -481,8 +476,8 @@
                 </div>
                 <div class="grid grid-cols-3 gap-3">
                     <div class="col-span-2">
-                        <label class="block text-xs text-gray-400 mb-1.5 font-medium">Nama Bank / E-Wallet</label>
-                        <input type="text" id="cardName" required placeholder="Contoh: BCA, SeaBank, GoPay" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeBright">
+                        <label class="block text-xs text-gray-400 mb-1.5 font-medium">Nama Bank / Tunai / Kas</label>
+                        <input type="text" id="cardName" required placeholder="Contoh: BCA, Tunai, Kas Badminton" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-limeBright">
                     </div>
                     <div>
                         <label class="block text-xs text-gray-400 mb-1.5 font-medium">4 Digit Akhir</label>
@@ -513,7 +508,7 @@
                         <label class="cursor-pointer"><input type="radio" name="cardTheme" value="dark" class="peer sr-only"><div class="w-8 h-8 rounded-full bg-gradient-to-br from-zinc-600 to-zinc-900 peer-checked:ring-2 ring-white ring-offset-2 ring-offset-vaultCard"></div></label>
                     </div>
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-2xl bg-limeBright hover:bg-lime-300 text-vaultBg font-extrabold text-sm shadow-lg transition active:scale-[0.98]">
+                <button type="submit" id="cardSubmitBtn" class="w-full py-3.5 rounded-2xl bg-limeBright hover:bg-lime-300 text-vaultBg font-extrabold text-sm shadow-lg transition active:scale-[0.98]">
                     Tambahkan Kartu / Rekening
                 </button>
             </form>
@@ -556,7 +551,6 @@
 
         const EMPTY_STATE = { privacyMode: false, viewMode: 'stacked', cards: [], transactions: [] };
 
-        // DAFTAR KATEGORI LENGKAP
         const CATEGORIES = {
             expense: [
                 '🍔 Makan & Minum',
@@ -583,6 +577,19 @@
             ]
         };
 
+        const CATEGORY_COLORS = {
+            '🍔 Makan & Minum': '#F59E0B',
+            '🛒 Belanja & Marketplace': '#F43F5E',
+            '⛽ Transport & Kendaraan': '#38BDF8',
+            '⚡ Tagihan & Utilitas': '#A855F7',
+            '🏦 Pinjaman & Cicilan': '#06B6D4',
+            '🎮 Hiburan & Langganan': '#EC4899',
+            '💊 Kesehatan & Pribadi': '#10B981',
+            '🎓 Pendidikan & Kerja': '#6366F1',
+            '🤝 Keluarga & Sosial': '#F97316',
+            '📦 Lainnya': '#94A3B8'
+        };
+
         const CARD_THEMES = {
             blue: 'bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-900',
             green: 'bg-gradient-to-br from-emerald-500 via-teal-600 to-slate-900',
@@ -591,7 +598,6 @@
             dark: 'bg-gradient-to-br from-zinc-700 via-neutral-800 to-black border border-white/10'
         };
 
-        // DATABASE AUTO BRAND LOGO INDONESIA
         const BRAND_MATCHERS = [
             { keys: ['spaylater'], name: 'SPayLater', bg: '#EE4D2D', fg: '#FFFFFF', text: 'SPL' },
             { keys: ['shopeepay', 'shopee', 'shopeefood'], name: 'Shopee', bg: '#EE4D2D', fg: '#FFFFFF', svg: `<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 12H7L6 8z" fill="rgba(255,255,255,0.2)"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><text x="12" y="17.5" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" stroke="none">S</text></svg>` },
@@ -678,7 +684,6 @@
             if ([...filterEl.options].some(o => o.value === currentVal)) filterEl.value = currentVal;
         }
 
-        // ================= SCAN STRUK / SCREENSHOT (GEMINI AI VISION) =================
         function saveCustomApiKey() {
             const key = document.getElementById('customApiKeyInput').value.trim();
             if (key) { localStorage.setItem(API_KEY_STORAGE, key); showToast('API Key disimpan'); }
@@ -702,10 +707,10 @@
                 const prompt = `Analisis screenshot struk pembayaran atau bukti transfer ini. Ekstrak dalam JSON murni:
 - amount: angka bulat nominal total pembayaran Rupiah (tanpa titik/koma/Rp).
 - type: "income" jika uang masuk/transfer diterima, atau "expense" jika pembayaran/pembelian/uang keluar.
-- title: nama merchant/platform singkat (contoh: "Shopee", "ShopeePay", "Point Coffee", "Indomaret", "PLN").
-- note: detail singkat barang atau keperluan yang dibeli (contoh: "Beli jas hujan", "Kopi Aren 2 cup", "Token listrik 50rb"). Jika tidak tertulis, kosongkan "".
+- title: nama merchant/platform singkat (contoh: "Shopee", "ShopeePay", "Point Coffee", "Indomaret", "PLN", "Bank Jago").
+- note: detail singkat barang atau keperluan yang dibeli (contoh: "Beli jas hujan", "Kopi Aren 2 cup", "Pembayaran Pinjaman", "Token listrik 50rb"). Jika tidak tertulis, kosongkan "".
 - category: pilih SATU yang paling cocok dari daftar berikut:
-  Pengeluaran: "🍔 Makan & Minum", "🛒 Belanja & Marketplace", "⛽ Transport & Kendaraan", "⚡ Tagihan & Utilitas", "🎮 Hiburan & Langganan", "💊 Kesehatan & Pribadi", "🎓 Pendidikan & Kerja", "🤝 Keluarga & Sosial", "📦 Lainnya".
+  Pengeluaran: "🍔 Makan & Minum", "🛒 Belanja & Marketplace", "⛽ Transport & Kendaraan", "⚡ Tagihan & Utilitas", "🏦 Pinjaman & Cicilan", "🎮 Hiburan & Langganan", "💊 Kesehatan & Pribadi", "🎓 Pendidikan & Kerja", "🤝 Keluarga & Sosial", "📦 Lainnya".
   Pemasukan: "💼 Gaji / Upah", "🛵 Sampingan / Ojol / Usaha", "💰 Bonus / Cashback", "🔄 Lainnya".
 - date: tanggal transaksi format YYYY-MM-DD (jika tidak jelas, gunakan tanggal hari ini).`;
 
@@ -770,22 +775,10 @@
 
         let appState = loadState();
         let cashflowChartInstance = null;
-                let categoryChartInstance = null;
-        const CATEGORY_COLORS = {
-            '🍔 Makan & Minum': '#F59E0B',        // Kuning/Oranye
-            '🛒 Belanja & Marketplace': '#F43F5E', // Merah muda/Coral
-            '⛽ Transport & Kendaraan': '#38BDF8', // Biru langit
-            '⚡ Tagihan & Utilitas': '#A855F7',    // Ungu
-            '🏦 Pinjaman & Cicilan': '#06B6D4',    // Biru Tosca / Cyan (Warna Khusus)
-            '🎮 Hiburan & Langganan': '#EC4899',   // Pink
-            '💊 Kesehatan & Pribadi': '#10B981',   // Hijau emerald
-            '🎓 Pendidikan & Kerja': '#6366F1',    // Indigo
-            '🤝 Keluarga & Sosial': '#F97316',     // Oranye tua
-            '📦 Lainnya': '#94A3B8'                // Abu-abu
-        };
-
+        let categoryChartInstance = null;
         let expandedCardId = null;
         let editingTxId = null;
+        let editingCardId = null;
 
         function loadState() {
             try {
@@ -850,7 +843,7 @@
                 expandedCardId = null;
             }
             if (appState.cards.length === 0) {
-                container.innerHTML = `<div class="glass-panel rounded-3xl p-6 text-center border-dashed border border-white/15"><div class="w-12 h-12 rounded-2xl bg-limeBright/10 text-limeBright mx-auto flex items-center justify-center mb-3"><i data-lucide="credit-card" class="w-6 h-6"></i></div><p class="text-sm font-bold text-white mb-1">Belum Ada Rekening / Kartu</p><p class="text-xs text-gray-400 mb-4">Tekan tombol <strong>+</strong> di bawah untuk menambahkan bank, e-wallet, atau kartu kredit pertama Anda.</p><button onclick="openAddCardModal('bank')" class="px-4 py-2 rounded-xl bg-limeBright text-vaultBg font-bold text-xs active:scale-95 transition">+ Tambah Rekening</button></div>`;
+                container.innerHTML = `<div class="glass-panel rounded-3xl p-6 text-center border-dashed border border-white/15"><div class="w-12 h-12 rounded-2xl bg-limeBright/10 text-limeBright mx-auto flex items-center justify-center mb-3"><i data-lucide="credit-card" class="w-6 h-6"></i></div><p class="text-sm font-bold text-white mb-1">Belum Ada Rekening / Kartu</p><p class="text-xs text-gray-400 mb-4">Tekan tombol <strong>+</strong> di bawah untuk menambahkan bank, e-wallet, tunai, atau kartu kredit pertama Anda.</p><button onclick="openAddCardModal('bank')" class="px-4 py-2 rounded-xl bg-limeBright text-vaultBg font-bold text-xs active:scale-95 transition">+ Tambah Rekening</button></div>`;
                 return;
             }
             container.innerHTML = appState.cards.map((card, idx) => {
@@ -858,15 +851,15 @@
                 const remainingLimit = isDebt ? Math.max(0, (card.limit || 0) - card.balance) : 0;
                 const isExpanded = appState.viewMode === 'stacked' && expandedCardId === card.id;
                 const theme = CARD_THEMES[card.theme] || CARD_THEMES.blue;
-                return `<div onclick="handleCardClick('${card.id}')" style="z-index:${idx + 1}" class="wallet-card ${theme} ${isExpanded ? 'expanded' : ''} rounded-3xl p-5 min-h-[164px] flex flex-col justify-between text-white select-none"><div class="flex items-center justify-between relative z-10"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-black/25 backdrop-blur-sm border border-white/15">${(() => {
-    if (isDebt) return 'UTANG / CC';
-    if (card.label) return card.label.toUpperCase();
-    const n = (card.name || '').toLowerCase();
-    if (n.includes('tunai') || n.includes('cash') || n.includes('dompet')) return 'CASH / TUNAI';
-    if (n.includes('badminton') || n.includes('kas') || n.includes('tabungan') || n.includes('celengan') || n.includes('lain')) return 'LAINNYA / KAS';
-    return 'BANK / WALLET';
-})()}
-</span>${isDebt && card.dueDate ? `<span class="text-[11px] font-medium text-white/85">Tempo: ${card.dueDate}</span>` : ''}</div><span class="text-xs font-mono tracking-widest text-white/80">•••• ${card.last4 || '0000'}</span></div><div class="my-2 relative z-10"><h4 class="text-xl font-extrabold tracking-tight drop-shadow">${card.name}</h4></div><div class="flex items-end justify-between relative z-10"><div><p class="text-[10px] font-semibold uppercase tracking-wider text-white/70">${isDebt ? 'Tagihan Terpakai' : 'Saldo Tersedia'}</p><p class="text-lg font-extrabold tracking-tight tabular-nums">${formatRupiah(card.balance)}</p></div>${isDebt ? `<div class="text-right"><p class="text-[10px] text-white/70">Sisa Limit</p><p class="text-xs font-bold tabular-nums">${formatRupiah(remainingLimit)}</p></div>` : `<div class="w-8 h-6 rounded-md bg-amber-200/30 border border-amber-100/40"></div>`}</div></div>`;
+                const labelText = (() => {
+                    if (isDebt) return 'UTANG / CC';
+                    if (card.label) return card.label.toUpperCase();
+                    const n = (card.name || '').toLowerCase();
+                    if (n.includes('tunai') || n.includes('cash') || n.includes('dompet')) return 'CASH / TUNAI';
+                    if (n.includes('badminton') || n.includes('kas') || n.includes('tabungan') || n.includes('celengan') || n.includes('lain')) return 'LAINNYA / KAS';
+                    return 'BANK / WALLET';
+                })();
+                return `<div onclick="handleCardClick('${card.id}')" style="z-index:${idx + 1}" class="wallet-card ${theme} ${isExpanded ? 'expanded' : ''} rounded-3xl p-5 min-h-[164px] flex flex-col justify-between text-white select-none"><div class="flex items-center justify-between relative z-10"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-black/25 backdrop-blur-sm border border-white/15">${labelText}</span>${isDebt && card.dueDate ? `<span class="text-[11px] font-medium text-white/85">Tempo: ${card.dueDate}</span>` : ''}</div><span class="text-xs font-mono tracking-widest text-white/80">•••• ${card.last4 || '0000'}</span></div><div class="my-2 relative z-10"><h4 class="text-xl font-extrabold tracking-tight drop-shadow">${card.name}</h4></div><div class="flex items-end justify-between relative z-10"><div><p class="text-[10px] font-semibold uppercase tracking-wider text-white/70">${isDebt ? 'Tagihan Terpakai' : 'Saldo Tersedia'}</p><p class="text-lg font-extrabold tracking-tight tabular-nums">${formatRupiah(card.balance)}</p></div>${isDebt ? `<div class="text-right"><p class="text-[10px] text-white/70">Sisa Limit</p><p class="text-xs font-bold tabular-nums">${formatRupiah(remainingLimit)}</p></div>` : `<div class="w-8 h-6 rounded-md bg-amber-200/30 border border-amber-100/40"></div>`}</div></div>`;
             }).join('');
         }
 
@@ -883,9 +876,32 @@
             const isDebt = card.type === 'debt';
             document.getElementById('detailModalTitle').textContent = `${card.name}`;
             const remainingLimit = isDebt ? Math.max(0, (card.limit || 0) - card.balance) : 0;
-            document.getElementById('detailModalBody').innerHTML = `<div class="${CARD_THEMES[card.theme] || CARD_THEMES.blue} rounded-2xl p-4 text-white"><p class="text-[11px] uppercase tracking-wider opacity-80">${isDebt ? 'Tagihan Terpakai' : 'Saldo Saat Ini'}</p><p class="text-2xl font-extrabold mt-0.5 tabular-nums">${formatRupiah(card.balance, true)}</p>${isDebt ? `<p class="text-xs opacity-85 mt-2">Sisa Limit: <strong>${formatRupiah(remainingLimit, true)}</strong> • Tempo: <strong>${card.dueDate || '-'}</strong></p>` : ''}</div><div class="flex gap-2">${isDebt && card.balance > 0 ? `<button onclick="openPayDebtModal('${card.id}')" class="flex-1 py-3 rounded-xl bg-limeBright text-vaultBg font-bold text-xs flex items-center justify-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4"></i> Bayar Tagihan</button>` : ''}<button onclick="deleteCard('${card.id}')" class="${isDebt && card.balance > 0 ? 'px-4' : 'w-full'} py-3 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/25 font-bold text-xs flex items-center justify-center gap-1.5"><i data-lucide="trash-2" class="w-4 h-4"></i> Hapus</button></div>`;
+            document.getElementById('detailModalBody').innerHTML = `<div class="${CARD_THEMES[card.theme] || CARD_THEMES.blue} rounded-2xl p-4 text-white"><p class="text-[11px] uppercase tracking-wider opacity-80">${isDebt ? 'Tagihan Terpakai' : 'Saldo Saat Ini'}</p><p class="text-2xl font-extrabold mt-0.5 tabular-nums">${formatRupiah(card.balance, true)}</p>${isDebt ? `<p class="text-xs opacity-85 mt-2">Sisa Limit: <strong>${formatRupiah(remainingLimit, true)}</strong> • Tempo: <strong>${card.dueDate || '-'}</strong></p>` : ''}</div><div class="flex gap-2">${isDebt && card.balance > 0 ? `<button onclick="openPayDebtModal('${card.id}')" class="flex-1 py-3 rounded-xl bg-limeBright text-vaultBg font-bold text-xs flex items-center justify-center gap-1.5"><i data-lucide="check-circle" class="w-4 h-4"></i> Bayar</button>` : ''}<button onclick="openEditCardModal('${card.id}')" class="${isDebt && card.balance > 0 ? 'px-4' : 'flex-1'} py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-xs flex items-center justify-center gap-1.5"><i data-lucide="pencil" class="w-4 h-4"></i> Edit</button><button onclick="deleteCard('${card.id}')" class="${isDebt && card.balance > 0 ? 'px-4' : 'flex-1'} py-3 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/25 font-bold text-xs flex items-center justify-center gap-1.5"><i data-lucide="trash-2" class="w-4 h-4"></i> Hapus</button></div>`;
             openModal('cardDetailModal');
             lucide.createIcons();
+        }
+
+        function openEditCardModal(cardId) {
+            const card = appState.cards.find(c => c.id === cardId);
+            if (!card) return;
+            editingCardId = cardId;
+            closeModal('cardDetailModal');
+            switchAddModalTab('card');
+
+            document.querySelector(`input[name="cardType"][value="${card.type}"]`).checked = true;
+            updateCardTypeUI();
+            document.getElementById('cardName').value = card.name || '';
+            document.getElementById('cardLast4').value = card.last4 || '';
+            document.getElementById('cardBalance').value = card.balance || 0;
+            if (card.type === 'debt') {
+                document.getElementById('cardLimit').value = card.limit || 0;
+                document.getElementById('cardDueDate').value = card.dueDate || '';
+            }
+            const themeRadio = document.querySelector(`input[name="cardTheme"][value="${card.theme || 'blue'}"]`);
+            if (themeRadio) themeRadio.checked = true;
+
+            document.getElementById('cardSubmitBtn').textContent = 'Simpan Perubahan Kartu';
+            openModal('addModal');
         }
 
         function deleteCard(cardId) {
@@ -903,11 +919,7 @@
             }
             container.innerHTML = debtCards.map(card => {
                 const pct = Math.min(100, Math.round((card.balance / (card.limit || 1)) * 100));
-                return `<div class="glass-panel rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between"><div><h4 class="font-bold text-white text-sm">${card.name} <span class="text-xs font-mono text-gray-400">•••• ${card.last4 || '0000'}</span></h4><p class="text-[11px] text-rose-300 font-medium mt-0.5">Jatuh tempo: ${card.dueDate || '-'}</p></div><div class="flex items-center gap-2 shrink-0">
-    <button onclick="openPayDebtModal('${card.id}')" class="px-3 py-1.5 rounded-xl bg-limeBright text-vaultBg font-bold text-xs">Bayar</button>
-    <button onclick="deleteCard('${card.id}')" class="p-1.5 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/25 hover:bg-rose-500/25 active:scale-95 transition" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-</div>
-</div><div class="flex justify-between text-xs tabular-nums"><span class="text-gray-400">Terpakai: <strong class="text-white">${formatRupiah(card.balance)}</strong></span><span class="text-gray-400">Limit: ${formatRupiah(card.limit || 0)}</span></div><div class="w-full h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-limeBright to-rose-500 rounded-full" style="width:${pct}%"></div></div></div>`;
+                return `<div class="glass-panel rounded-2xl p-4 space-y-3"><div class="flex items-center justify-between gap-2"><div class="min-w-0"><h4 class="font-bold text-white text-sm truncate">${card.name} <span class="text-xs font-mono text-gray-400">•••• ${card.last4 || '0000'}</span></h4><p class="text-[11px] text-rose-300 font-medium mt-0.5">Jatuh tempo: ${card.dueDate || '-'}</p></div><div class="flex items-center gap-2 shrink-0"><button onclick="openPayDebtModal('${card.id}')" class="px-3 py-1.5 rounded-xl bg-limeBright text-vaultBg font-bold text-xs">Bayar</button><button onclick="deleteCard('${card.id}')" class="p-1.5 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/25 hover:bg-rose-500/25 active:scale-95 transition" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div><div class="flex justify-between text-xs tabular-nums"><span class="text-gray-400">Terpakai: <strong class="text-white">${formatRupiah(card.balance)}</strong></span><span class="text-gray-400">Limit: ${formatRupiah(card.limit || 0)}</span></div><div class="w-full h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-limeBright to-rose-500 rounded-full" style="width:${pct}%"></div></div></div>`;
             }).join('');
         }
 
@@ -915,6 +927,8 @@
             closeModal('cardDetailModal');
             const debtCard = appState.cards.find(c => c.id === debtCardId);
             if (!debtCard) return;
+            editingTxId = null;
+            document.getElementById('txSubmitBtn').textContent = 'Simpan Transaksi';
             switchAddModalTab('tx');
             document.querySelector('input[name="txType"][value="transfer"]').checked = true;
             updateTxTypeUI('💳 Bayar Utang / CC / Paylater');
@@ -949,7 +963,7 @@
                         <p class="text-[10px] text-gray-400 truncate mt-0.5">${catLabel} • ${tx.date} • ${card ? card.name : 'Rekening'}</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
+                <div class="flex items-center gap-1 shrink-0">
                     <span class="text-xs font-extrabold tabular-nums ${isInc ? 'text-limeBright' : isTrans ? 'text-sky-300' : 'text-rose-400'}">${sign}${formatRupiah(tx.amount)}</span>
                     ${allowDelete ? `<button onclick="editTransaction('${tx.id}')" class="p-1.5 rounded-lg text-gray-400 hover:text-limeBright transition" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button><button onclick="deleteTransaction('${tx.id}')" class="p-1.5 rounded-lg text-gray-500 hover:text-rose-400 transition" title="Hapus"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
                 </div>
@@ -960,11 +974,8 @@
             const sorted = [...appState.transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
             const recentEl = document.getElementById('recentTxContainer');
             const fullEl = document.getElementById('transactionsListContainer');
-
             const filterCat = document.getElementById('txCategoryFilter').value || 'all';
-            const filtered = filterCat === 'all'
-                ? sorted
-                : sorted.filter(t => (t.category || '📦 Lainnya') === filterCat);
+            const filtered = filterCat === 'all' ? sorted : sorted.filter(t => (t.category || '📦 Lainnya') === filterCat);
 
             document.getElementById('txCountBadge').textContent = `${filtered.length} transaksi`;
 
@@ -987,8 +998,7 @@
             const expense = expenses.reduce((s, t) => s + Number(t.amount), 0);
             document.getElementById('reportIncome').textContent = formatRupiah(income);
             document.getElementById('reportExpense').textContent = formatRupiah(expense);
-            
-            // Ringkasan per Kategori (Grafik Bulat Warna-Warni)
+
             const breakdownCard = document.getElementById('categoryBreakdownCard');
             const breakdownList = document.getElementById('categoryBreakdownList');
             if (expenses.length > 0) {
@@ -1004,7 +1014,6 @@
 
                 breakdownCard.classList.remove('hidden');
 
-                // Render Grafik Bulat Kategori
                 const catCtx = document.getElementById('categoryChart').getContext('2d');
                 if (categoryChartInstance) categoryChartInstance.destroy();
                 categoryChartInstance = new Chart(catCtx, {
@@ -1036,7 +1045,6 @@
                     }
                 });
 
-                // Render Daftar Legenda Warna + Nominal
                 breakdownList.innerHTML = entries.map(([cat, total], i) => {
                     const pct = Math.max(1, Math.round((total / expense) * 100));
                     const color = colors[i];
@@ -1053,7 +1061,6 @@
                 breakdownCard.classList.add('hidden');
             }
 
-
             const ctx = document.getElementById('cashflowChart').getContext('2d');
             if (cashflowChartInstance) cashflowChartInstance.destroy();
             const hasData = income > 0 || expense > 0;
@@ -1067,7 +1074,7 @@
             });
         }
 
-                function editTransaction(txId) {
+        function editTransaction(txId) {
             const tx = appState.transactions.find(t => t.id === txId);
             if (!tx) return;
             editingTxId = txId;
@@ -1089,7 +1096,6 @@
 
             openModal('addModal');
         }
-
 
         function deleteTransaction(txId) {
             const tx = appState.transactions.find(t => t.id === txId);
@@ -1118,7 +1124,7 @@
                 return;
             }
             warn.classList.add('hidden'); wrapper.classList.remove('hidden'); btn.disabled = false; btn.classList.remove('opacity-50');
-            const opts = appState.cards.map(c => `<option value="${c.id}">${c.name} — ${c.type === 'debt' ? 'Utang/CC' : 'Bank/Wallet'}</option>`).join('');
+            const opts = appState.cards.map(c => `<option value="${c.id}">${c.name} — ${c.type === 'debt' ? 'Utang/CC' : 'Aset'}</option>`).join('');
             document.getElementById('txSourceCard').innerHTML = opts;
             document.getElementById('txDestCard').innerHTML = opts;
         }
@@ -1157,6 +1163,8 @@
         }
 
         function openAddCardModal(defaultType = 'bank') {
+            editingCardId = null;
+            document.getElementById('cardSubmitBtn').textContent = 'Tambahkan Kartu / Rekening';
             switchAddModalTab('card');
             document.querySelector(`input[name="cardType"][value="${defaultType}"]`).checked = true;
             updateCardTypeUI();
@@ -1165,7 +1173,9 @@
 
         function handleTxSubmit(e) {
             e.preventDefault();
-                        if (editingTxId) {
+            if (appState.cards.length === 0) return;
+
+            if (editingTxId) {
                 const oldTx = appState.transactions.find(t => t.id === editingTxId);
                 if (oldTx) {
                     const oldSrc = appState.cards.find(c => c.id === oldTx.cardId);
@@ -1184,7 +1194,6 @@
                 document.getElementById('txSubmitBtn').textContent = 'Simpan Transaksi';
             }
 
-            if (appState.cards.length === 0) return;
             const type = document.querySelector('input[name="txType"]:checked').value;
             const amount = Number(document.getElementById('txAmount').value);
             const category = document.getElementById('txCategory').value;
@@ -1217,12 +1226,30 @@
             const last4 = document.getElementById('cardLast4').value.trim() || '0000';
             const balance = Number(document.getElementById('cardBalance').value) || 0;
             const theme = document.querySelector('input[name="cardTheme"]:checked').value;
-            const newCard = { id: 'c_' + Date.now(), type, name, last4, balance, theme };
-            if (type === 'debt') {
-                newCard.limit = Number(document.getElementById('cardLimit').value) || 0;
-                newCard.dueDate = document.getElementById('cardDueDate').value.trim() || '';
+
+            if (editingCardId) {
+                const idx = appState.cards.findIndex(c => c.id === editingCardId);
+                if (idx !== -1) {
+                    appState.cards[idx] = {
+                        ...appState.cards[idx],
+                        type, name, last4, balance, theme,
+                        limit: type === 'debt' ? (Number(document.getElementById('cardLimit').value) || 0) : undefined,
+                        dueDate: type === 'debt' ? (document.getElementById('cardDueDate').value.trim() || '') : undefined
+                    };
+                }
+                editingCardId = null;
+                document.getElementById('cardSubmitBtn').textContent = 'Tambahkan Kartu / Rekening';
+                showToast('Kartu / rekening diperbarui');
+            } else {
+                const newCard = { id: 'c_' + Date.now(), type, name, last4, balance, theme };
+                if (type === 'debt') {
+                    newCard.limit = Number(document.getElementById('cardLimit').value) || 0;
+                    newCard.dueDate = document.getElementById('cardDueDate').value.trim() || '';
+                }
+                appState.cards.push(newCard);
+                showToast('Rekening / kartu ditambahkan');
             }
-            appState.cards.push(newCard); saveState(); e.target.reset(); closeModal('addModal'); renderAll(); showToast('Rekening / kartu ditambahkan');
+            saveState(); e.target.reset(); closeModal('addModal'); renderAll();
         }
 
         function exportData() {
@@ -1275,7 +1302,14 @@
             document.getElementById('togglePrivacyBtn').addEventListener('click', () => { appState.privacyMode = !appState.privacyMode; saveState(); renderAll(); });
             document.getElementById('btnViewStacked').addEventListener('click', () => { appState.viewMode = 'stacked'; saveState(); renderCards(); });
             document.getElementById('btnViewFull').addEventListener('click', () => { appState.viewMode = 'full'; saveState(); renderCards(); });
-            document.getElementById('fabAddBtn').addEventListener('click', () => { switchAddModalTab(appState.cards.length === 0 ? 'card' : 'tx'); openModal('addModal'); });
+            document.getElementById('fabAddBtn').addEventListener('click', () => {
+                editingTxId = null;
+                editingCardId = null;
+                document.getElementById('txSubmitBtn').textContent = 'Simpan Transaksi';
+                document.getElementById('cardSubmitBtn').textContent = 'Tambahkan Kartu / Rekening';
+                switchAddModalTab(appState.cards.length === 0 ? 'card' : 'tx');
+                openModal('addModal');
+            });
             document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
             document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
         });
