@@ -262,15 +262,19 @@
                         <canvas id="cashflowChart"></canvas>
                     </div>
                 </div>
-
-                <!-- Ringkasan Pengeluaran per Kategori -->
+                
+                <!-- Ringkasan Pengeluaran per Kategori (Grafik Bulat) -->
                 <div id="categoryBreakdownCard" class="glass-panel rounded-3xl p-5 hidden">
                     <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
                         <i data-lucide="pie-chart" class="w-4 h-4 text-limeBright"></i>
                         Pengeluaran per Kategori
                     </h3>
-                    <div id="categoryBreakdownList" class="space-y-2.5"></div>
+                    <div class="relative h-48 w-full flex items-center justify-center mb-4">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    <div id="categoryBreakdownList" class="space-y-2"></div>
                 </div>
+
 
                 <div>
                     <div class="flex items-center justify-between mb-3 px-1 gap-2">
