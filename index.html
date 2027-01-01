@@ -785,6 +785,7 @@
         };
 
         let expandedCardId = null;
+        let editingTxId = null;
 
         function loadState() {
             try {
@@ -1053,6 +1054,30 @@
                 options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { position: 'bottom', labels: { color: '#D1D5DB', font: { size: 11, family: 'Inter' } } } } }
             });
         }
+
+                function editTransaction(txId) {
+            const tx = appState.transactions.find(t => t.id === txId);
+            if (!tx) return;
+            editingTxId = txId;
+
+            switchAddModalTab('tx');
+            document.querySelector(`input[name="txType"][value="${tx.type}"]`).checked = true;
+            updateTxTypeUI(tx.category || '');
+
+            document.getElementById('txAmount').value = tx.amount;
+            document.getElementById('txTitle').value = tx.title || '';
+            handleBrandPreview(tx.title || '');
+            document.getElementById('txNote').value = tx.note || '';
+            document.getElementById('txSourceCard').value = tx.cardId;
+            if (tx.type === 'transfer' && tx.destCardId) {
+                document.getElementById('txDestCard').value = tx.destCardId;
+            }
+            document.getElementById('txDate').value = tx.date;
+            document.getElementById('txSubmitBtn').textContent = 'Simpan Perubahan';
+
+            openModal('addModal');
+        }
+
 
         function deleteTransaction(txId) {
             const tx = appState.transactions.find(t => t.id === txId);
