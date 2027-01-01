@@ -938,7 +938,7 @@
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                     <span class="text-xs font-extrabold tabular-nums ${isInc ? 'text-limeBright' : isTrans ? 'text-sky-300' : 'text-rose-400'}">${sign}${formatRupiah(tx.amount)}</span>
-                    ${allowDelete ? `<button onclick="deleteTransaction('${tx.id}')" class="p-1.5 rounded-lg text-gray-500 hover:text-rose-400 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                    ${allowDelete ? `<button onclick="editTransaction('${tx.id}')" class="p-1.5 rounded-lg text-gray-400 hover:text-limeBright transition" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button><button onclick="deleteTransaction('${tx.id}')" class="p-1.5 rounded-lg text-gray-500 hover:text-rose-400 transition" title="Hapus"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
                 </div>
             </div>`;
         }
