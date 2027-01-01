@@ -543,11 +543,77 @@ function renderChart() {
 
     const ctx = document.getElementById('cashflowChart').getContext('2d');
     if (cashflowChartInstance) cashflowChartInstance.destroy();
-    const hasData = income > 0 || expense > 0;
+
+    const dailyMap = {};
+    baseTx.forEach(t => {
+        if (t.type !== 'income' && t.type !== 'expense') return;
+        const d = t.date || '';
+        if (!d) return;
+        if (!dailyMap[d]) dailyMap[d] = { income: 0, expense: 0 };
+        dailyMap[d][t.type] += Number(t.amount) || 0;
+    });
+
+    const sortedDates = Object.keys(dailyMap).sort();
+    const labels = sortedDates.length
+        ? sortedDates.map(d => {
+            const parts = d.split('-');
+            return parts.length === 3 ? `${parts[2]}/${parts[1]}` : d;
+        })
+        : ['Belum ada data'];
+    const incomeData = sortedDates.length ? sortedDates.map(d => dailyMap[d].income) : [0];
+    const expenseData = sortedDates.length ? sortedDates.map(d => dailyMap[d].expense) : [0];
+
     cashflowChartInstance = new Chart(ctx, {
-        type: 'doughnut',
-        data: { labels: hasData ? ['Pemasukan', 'Pengeluaran'] : ['Belum ada data'], datasets: [{ data: hasData ? [income, expense] : [1], backgroundColor: hasData ? ['#A3E635', '#F43F5E'] : ['rgba(255,255,255,0.08)'], borderWidth: 0 }] },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { position: 'bottom', labels: { color: '#D1D5DB', font: { size: 11, family: 'Inter' } } } } }
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: 'Pemasukan',
+                    data: incomeData,
+                    backgroundColor: '#A3E635',
+                    borderRadius: 6,
+                    maxBarThickness: 18
+                },
+                {
+                    label: 'Pengeluaran',
+                    data: expenseData,
+                    backgroundColor: '#F43F5E',
+                    borderRadius: 6,
+                    maxBarThickness: 18
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { color: '#9CA3AF', font: { size: 10, family: 'Inter' } }
+                },
+                y: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(255,255,255,0.06)' },
+                    ticks: {
+                        color: '#9CA3AF',
+                        font: { size: 10, family: 'Inter' },
+                        callback: v => v >= 1000000 ? (v / 1000000).toFixed(1).replace(/\.0$/, '') + 'jt' : (v >= 1000 ? (v / 1000) + 'rb' : v)
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#D1D5DB', font: { size: 11, family: 'Inter' }, boxWidth: 12 }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: c => ` ${c.dataset.label}: ${formatRupiah(c.raw, true)}`
+                    }
+                }
+            }
+        }
     });
 }
 
